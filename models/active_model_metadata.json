@@ -1,0 +1,475 @@
+{
+  "active_model_key": "mobilenetv2_224",
+  "available_models": {
+    "mobilenetv2_224": {
+      "model_key": "mobilenetv2_224",
+      "display_name": "MobileNetV2 (Transfer Learning)",
+      "version": "1.0.0",
+      "architecture": "MobileNetV2 (ImageNet backbone, frozen) + GAP + Dense(128, ReLU) + Dropout(0.35) + Dense(1, Sigmoid)",
+      "framework": "TensorFlow 2.22.0 / Keras 3.16.0",
+      "model_file": "models/mobilenetv2_224.keras",
+      "model_size_mb": 9.81,
+      "total_params": 2422081,
+      "trainable_params": 164097,
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "channel_format": "RGB (grayscale replicated across 3 channels)",
+      "preprocessing_method": "mobilenetv2_rgb_neg1_1",
+      "preprocessing_description": "OpenCV grayscale decode -> area/bilinear resize to 224x224 -> stack to 3 channels -> scale (x/127.5 - 1.0) to [-1, 1]",
+      "class_names": [
+        "NORMAL",
+        "PNEUMONIA"
+      ],
+      "class_to_index": {
+        "NORMAL": 0,
+        "PNEUMONIA": 1
+      },
+      "index_to_class": {
+        "0": "NORMAL",
+        "1": "PNEUMONIA"
+      },
+      "threshold_info": {
+        "selected_threshold": 0.555,
+        "selection_criterion": "Maximum F1-score on patient-grouped validation split (test set untouched)",
+        "f1_optimal": {
+          "threshold": 0.555,
+          "f1": 0.9853,
+          "sensitivity": 0.9805,
+          "specificity": 0.9751
+        },
+        "youden_j_optimal": {
+          "threshold": 0.555,
+          "j": 0.9556,
+          "sensitivity": 0.9805,
+          "specificity": 0.9751
+        },
+        "high_sensitivity_ge_90": {
+          "threshold": 0.895,
+          "sensitivity": 0.9551,
+          "specificity": 0.9801
+        },
+        "default_0_5_note": "Standard 0.50 cutoff also computed for direct comparison."
+      },
+      "selected_threshold": 0.555,
+      "epochs_run": 19,
+      "feature_extraction_time_s": 130.48,
+      "head_training_time_s": 12.82,
+      "total_training_time_s": 143.3,
+      "avg_inference_ms_cpu": 90.0,
+      "equivalence_max_abs_diff": 0.0,
+      "class_weights_used": {
+        "0": 1.7665,
+        "1": 0.6974
+      },
+      "gradcam_supported": true,
+      "gradcam_target_layer": "mobilenetv2_1.00_224 / out_relu (7x7 spatial map)",
+      "validation_metrics": {
+        "threshold": 0.555,
+        "sample_count": 713,
+        "accuracy": 0.979,
+        "precision": 0.9901,
+        "recall_sensitivity": 0.9805,
+        "specificity": 0.9751,
+        "npv": 0.9515,
+        "f1_score": 0.9853,
+        "roc_auc": 0.9961,
+        "pr_auc": 0.9985,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              196,
+              5
+            ],
+            [
+              10,
+              502
+            ]
+          ],
+          "tn": 196,
+          "fp": 5,
+          "fn": 10,
+          "tp": 502
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.0249,
+          "false_negative_rate": 0.0195,
+          "fp_count": 5,
+          "fn_count": 10,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "official_val_metrics": {
+        "threshold": 0.555,
+        "sample_count": 16,
+        "accuracy": 0.9375,
+        "precision": 0.8889,
+        "recall_sensitivity": 1.0,
+        "specificity": 0.875,
+        "npv": 1.0,
+        "f1_score": 0.9412,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              7,
+              1
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "tn": 7,
+          "fp": 1,
+          "fn": 0,
+          "tp": 8
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.125,
+          "false_negative_rate": 0.0,
+          "fp_count": 1,
+          "fn_count": 0,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics": {
+        "threshold": 0.555,
+        "sample_count": 624,
+        "accuracy": 0.8317,
+        "precision": 0.789,
+        "recall_sensitivity": 0.9974,
+        "specificity": 0.5556,
+        "npv": 0.9924,
+        "f1_score": 0.8811,
+        "roc_auc": 0.9599,
+        "pr_auc": 0.9728,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              130,
+              104
+            ],
+            [
+              1,
+              389
+            ]
+          ],
+          "tn": 130,
+          "fp": 104,
+          "fn": 1,
+          "tp": 389
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.4444,
+          "false_negative_rate": 0.0026,
+          "fp_count": 104,
+          "fn_count": 1,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics_threshold_0_5": {
+        "threshold": 0.5,
+        "sample_count": 624,
+        "accuracy": 0.8205,
+        "precision": 0.778,
+        "recall_sensitivity": 0.9974,
+        "specificity": 0.5256,
+        "npv": 0.9919,
+        "f1_score": 0.8742,
+        "roc_auc": 0.9599,
+        "pr_auc": 0.9728,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              123,
+              111
+            ],
+            [
+              1,
+              389
+            ]
+          ],
+          "tn": 123,
+          "fp": 111,
+          "fn": 1,
+          "tp": 389
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.4744,
+          "false_negative_rate": 0.0026,
+          "fp_count": 111,
+          "fn_count": 1,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      }
+    },
+    "custom_cnn_256": {
+      "model_key": "custom_cnn_256",
+      "display_name": "Custom Grayscale CNN (256\u00d7256)",
+      "version": "1.0.0",
+      "architecture": "4\u00d7 [Conv2D-BN-MaxPool] (stride-2 stem) + GAP + Dense(64, ReLU) + Dropout(0.4) + Dense(1, Sigmoid)",
+      "framework": "TensorFlow 2.22.0 / Keras 3.16.0",
+      "model_file": "models/custom_cnn_256.keras",
+      "model_size_mb": 1.29,
+      "total_params": 106433,
+      "trainable_params": 105953,
+      "input_shape": [
+        256,
+        256,
+        1
+      ],
+      "channel_format": "Grayscale (1 channel)",
+      "preprocessing_method": "cnn_grayscale_0_1",
+      "preprocessing_description": "OpenCV grayscale decode -> area/bilinear resize to 256x256 -> scale pixel/255.0 to [0, 1]",
+      "class_names": [
+        "NORMAL",
+        "PNEUMONIA"
+      ],
+      "class_to_index": {
+        "NORMAL": 0,
+        "PNEUMONIA": 1
+      },
+      "index_to_class": {
+        "0": "NORMAL",
+        "1": "PNEUMONIA"
+      },
+      "threshold_info": {
+        "selected_threshold": 0.26,
+        "selection_criterion": "Maximum F1-score on patient-grouped validation split (test set untouched)",
+        "f1_optimal": {
+          "threshold": 0.26,
+          "f1": 0.9768,
+          "sensitivity": 0.9883,
+          "specificity": 0.9104
+        },
+        "youden_j_optimal": {
+          "threshold": 0.55,
+          "j": 0.9181,
+          "sensitivity": 0.9629,
+          "specificity": 0.9552
+        },
+        "high_sensitivity_ge_90": {
+          "threshold": 0.795,
+          "sensitivity": 0.916,
+          "specificity": 0.9851
+        },
+        "default_0_5_note": "Standard 0.50 cutoff also computed for direct comparison."
+      },
+      "selected_threshold": 0.26,
+      "epochs_run": 9,
+      "total_training_time_s": 420.55,
+      "avg_inference_ms_cpu": 53.8,
+      "class_weights_used": {
+        "0": 1.7665,
+        "1": 0.6974
+      },
+      "gradcam_supported": true,
+      "gradcam_target_layer": "gradcam_conv_layer (16x16 spatial map)",
+      "validation_metrics": {
+        "threshold": 0.26,
+        "sample_count": 713,
+        "accuracy": 0.9663,
+        "precision": 0.9656,
+        "recall_sensitivity": 0.9883,
+        "specificity": 0.9104,
+        "npv": 0.9683,
+        "f1_score": 0.9768,
+        "roc_auc": 0.9941,
+        "pr_auc": 0.9977,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              183,
+              18
+            ],
+            [
+              6,
+              506
+            ]
+          ],
+          "tn": 183,
+          "fp": 18,
+          "fn": 6,
+          "tp": 506
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.0896,
+          "false_negative_rate": 0.0117,
+          "fp_count": 18,
+          "fn_count": 6,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "official_val_metrics": {
+        "threshold": 0.26,
+        "sample_count": 16,
+        "accuracy": 0.6875,
+        "precision": 0.6154,
+        "recall_sensitivity": 1.0,
+        "specificity": 0.375,
+        "npv": 1.0,
+        "f1_score": 0.7619,
+        "roc_auc": 0.875,
+        "pr_auc": 0.8897,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "tn": 3,
+          "fp": 5,
+          "fn": 0,
+          "tp": 8
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.625,
+          "false_negative_rate": 0.0,
+          "fp_count": 5,
+          "fn_count": 0,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics": {
+        "threshold": 0.26,
+        "sample_count": 624,
+        "accuracy": 0.7596,
+        "precision": 0.7239,
+        "recall_sensitivity": 0.9949,
+        "specificity": 0.3675,
+        "npv": 0.9773,
+        "f1_score": 0.838,
+        "roc_auc": 0.9458,
+        "pr_auc": 0.9506,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              86,
+              148
+            ],
+            [
+              2,
+              388
+            ]
+          ],
+          "tn": 86,
+          "fp": 148,
+          "fn": 2,
+          "tp": 388
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.6325,
+          "false_negative_rate": 0.0051,
+          "fp_count": 148,
+          "fn_count": 2,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics_threshold_0_5": {
+        "threshold": 0.5,
+        "sample_count": 624,
+        "accuracy": 0.8189,
+        "precision": 0.7798,
+        "recall_sensitivity": 0.9897,
+        "specificity": 0.5342,
+        "npv": 0.969,
+        "f1_score": 0.8723,
+        "roc_auc": 0.9458,
+        "pr_auc": 0.9506,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              125,
+              109
+            ],
+            [
+              4,
+              386
+            ]
+          ],
+          "tn": 125,
+          "fp": 109,
+          "fn": 4,
+          "tp": 386
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.4658,
+          "false_negative_rate": 0.0103,
+          "fp_count": 109,
+          "fn_count": 4,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      }
+    }
+  },
+  "dataset_summary": {
+    "name": "Chest X-Ray Images (Pneumonia) \u2014 Kermany et al. (2018)",
+    "short_name": "Kermany Pediatric Chest X-Ray (V2)",
+    "source_repository": "https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia",
+    "original_source_url": "https://data.mendeley.com/datasets/rscbjbr9sj/2",
+    "paper_url": "https://doi.org/10.1016/j.cell.2018.02.010",
+    "doi": "10.17632/rscbjbr9sj.2",
+    "license": "CC BY 4.0 (Attribution 4.0 International)",
+    "modality": "Anterior-Posterior (AP) Pediatric Chest Radiographs (JPEG)",
+    "cohort": "Retrospective cohort of pediatric patients aged 1 to 5 years old from Guangzhou Women and Children's Medical Center, Guangzhou, China.",
+    "labeling_protocol": "Low-quality or unreadable scans were screened out; diagnoses were graded by two expert physicians, and the evaluation set was additionally verified by a third expert.",
+    "download_date": "2026-12-17",
+    "limitations": [
+      "Single-center pediatric cohort (ages 1\u20135); does not represent adults or other hospitals.",
+      "Contains only AP radiographs from one clinical setting; may not generalize to PA/lateral views or different scanner vendors.",
+      "Significant class imbalance in the official training set (~74% Pneumonia, ~26% Normal).",
+      "Official validation folder contains only 16 images (8 Normal, 8 Pneumonia), which is too small for reliable early stopping or threshold tuning.",
+      "Binary task collapses bacterial and viral pneumonia into a single PNEUMONIA label; does not detect other thoracic pathologies (e.g., effusion, pneumothorax, nodules, fractures).",
+      "No independent external multi-hospital validation dataset is included."
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "dataset": {
+    "name": "Chest X-Ray Images (Pneumonia) \u2014 Kermany et al. (2018)",
+    "short_name": "Kermany Pediatric Chest X-Ray (V2)",
+    "source_repository": "https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia",
+    "original_source_url": "https://data.mendeley.com/datasets/rscbjbr9sj/2",
+    "paper_url": "https://doi.org/10.1016/j.cell.2018.02.010",
+    "doi": "10.17632/rscbjbr9sj.2",
+    "license": "CC BY 4.0 (Attribution 4.0 International)",
+    "modality": "Anterior-Posterior (AP) Pediatric Chest Radiographs (JPEG)",
+    "cohort": "Retrospective cohort of pediatric patients aged 1 to 5 years old from Guangzhou Women and Children's Medical Center, Guangzhou, China.",
+    "labeling_protocol": "Low-quality or unreadable scans were screened out; diagnoses were graded by two expert physicians, and the evaluation set was additionally verified by a third expert.",
+    "download_date": "2026-12-17",
+    "limitations": [
+      "Single-center pediatric cohort (ages 1\u20135); does not represent adults or other hospitals.",
+      "Contains only AP radiographs from one clinical setting; may not generalize to PA/lateral views or different scanner vendors.",
+      "Significant class imbalance in the official training set (~74% Pneumonia, ~26% Normal).",
+      "Official validation folder contains only 16 images (8 Normal, 8 Pneumonia), which is too small for reliable early stopping or threshold tuning.",
+      "Binary task collapses bacterial and viral pneumonia into a single PNEUMONIA label; does not detect other thoracic pathologies (e.g., effusion, pneumothorax, nodules, fractures).",
+      "No independent external multi-hospital validation dataset is included."
+    ]
+  },
+  "official_splits": {
+    "train": {
+      "count": 5216,
+      "missing_files": 0,
+      "corrupted_files": 0,
+      "class_distribution": {
+        "NORMAL": 1341,
+        "PNEUMONIA": 3875
+      },
+      "subtype_distribution": {
+        "NORMAL": 1341,
+        "PNEUMONIA_BACTERIA": 2530,
+        "PNEUMONIA_VIRUS": 1345
+      },
+      "formats": {
+        "JPEG": 5216
+      },
+      "color_modes": {
+        "L": 4933,
+        "RGB": 283
+      },
+      "width_stats": {
+        "min": 384,
+        "median": 1284,
+        "mean": 1320.6,
+        "max": 2916
+      },
+      "height_stats": {
+        "min": 127,
+        "median": 888,
+        "mean": 968.1,
+        "max": 2663
+      }
+    },
+    "official_val": {
+      "count": 16,
+      "missing_files": 0,
+      "corrupted_files": 0,
+      "class_distribution": {
+        "NORMAL": 8,
+        "PNEUMONIA": 8
+      },
+      "subtype_distribution": {
+        "NORMAL": 8,
+        "PNEUMONIA_BACTERIA": 8
+      },
+      "formats": {
+        "JPEG": 16
+      },
+      "color_modes": {
+        "L": 16
+      },
+      "width_stats": {
+        "min": 968,
+        "median": 1280,
+        "mean": 1348.2,
+        "max": 1776
+      },
+      "height_stats": {
+        "min": 592,
+        "median": 996,
+        "mean": 1002.9,
+        "max": 1416
+      }
+    },
+    "test": {
+      "count": 624,
+      "missing_files": 0,
+      "corrupted_files": 0,
+      "class_distribution": {
+        "NORMAL": 234,
+        "PNEUMONIA": 390
+      },
+      "subtype_distribution": {
+        "NORMAL": 234,
+        "PNEUMONIA_BACTERIA": 242,
+        "PNEUMONIA_VIRUS": 148
+      },
+      "formats": {
+        "JPEG": 624
+      },
+      "color_modes": {
+        "L": 624
+      },
+      "width_stats": {
+        "min": 728,
+        "median": 1265,
+        "mean": 1388.1,
+        "max": 2752
+      },
+      "height_stats": {
+        "min": 344,
+        "median": 870,
+        "mean": 991.7,
+        "max": 2713
+      }
+    },
+    "total_images": 5856
+  },
+  "integrity_and_leakage_audit": {
+    "train_filenames_with_patient_id": 5216,
+    "test_filenames_with_patient_id": 624,
+    "unique_raw_train_patient_tokens": 2846,
+    "unique_raw_val_patient_tokens": 15,
+    "unique_raw_test_patient_tokens": 427,
+    "scoped_train_test_patient_overlap_count": 170,
+    "scoped_train_test_patient_overlap_sample": [
+      "PNEUMONIA::PERSON1",
+      "PNEUMONIA::PERSON10",
+      "PNEUMONIA::PERSON100",
+      "PNEUMONIA::PERSON101",
+      "PNEUMONIA::PERSON102",
+      "PNEUMONIA::PERSON103",
+      "PNEUMONIA::PERSON104",
+      "PNEUMONIA::PERSON108",
+      "PNEUMONIA::PERSON109",
+      "PNEUMONIA::PERSON11"
+    ],
+    "train_intra_exact_duplicates": 26,
+    "test_intra_exact_duplicates": 6,
+    "train_test_exact_sha256_overlap": 0,
+    "official_val_test_exact_sha256_overlap": 0,
+    "train_official_val_exact_sha256_overlap": 0,
+    "train_test_identical_phash_matches": 0,
+    "label_filename_mismatches": 0,
+    "mitigation_applied": {
+      "excluded_from_train_exact_test_overlap": 0,
+      "excluded_from_train_patient_test_overlap": 457,
+      "excluded_from_train_intra_duplicates": 22,
+      "reason": "Official validation split has only 16 images (insufficient for reliable early stopping/thresholding). Official test split (624 images) is strictly held out; any training image matching a test SHA-256 hash, test scoped patient ID, or intra-train duplicate was excluded prior to a stratified patient-grouped 85/15 split of the remaining training pool."
+    },
+    "patient_id_limitation_note": "Filename-derived tokens (e.g., IM-XXXX, personXX) are anonymized identifiers within each class folder; cross-folder reuse of generic numeric tokens cannot be ruled out without hospital MRN metadata, so exact SHA-256 and perceptual hash (pHash) overlap checks were run in addition to scoped patient-ID grouping."
+  },
+  "splits_after_leakage_mitigation": {
+    "train_sub": {
+      "NORMAL": 1139,
+      "PNEUMONIA": 2885,
+      "total": 4024
+    },
+    "val_sub": {
+      "NORMAL": 201,
+      "PNEUMONIA": 512,
+      "total": 713
+    },
+    "official_val": {
+      "NORMAL": 8,
+      "PNEUMONIA": 8,
+      "total": 16
+    },
+    "test": {
+      "NORMAL": 234,
+      "PNEUMONIA": 390,
+      "total": 624
+    },
+    "split_verification": {
+      "train_sub_count": 4024,
+      "val_sub_count": 713,
+      "train_sub_normal": 1139,
+      "train_sub_pneumonia": 2885,
+      "val_sub_normal": 201,
+      "val_sub_pneumonia": 512,
+      "unique_train_patients": 2258,
+      "unique_val_patients": 418,
+      "train_val_patient_overlap": 0,
+      "train_val_exact_hash_overlap": 0
+    }
+  },
+  "class_weights_train_sub": {
+    "0": 1.7665,
+    "1": 0.6974
+  },
+  "preprocessing_config": {
+    "cnn_target_size": [
+      256,
+      256
+    ],
+    "cnn_channels": 1,
+    "cnn_normalization": "pixel / 255.0 -> float32 [0.0, 1.0]",
+    "mobilenet_target_size": [
+      224,
+      224
+    ],
+    "mobilenet_channels": 3,
+    "mobilenet_normalization": "grayscale replicated to RGB, scaled to [-1.0, 1.0]",
+    "augmentation_train_only": {
+      "rotation_deg": "\u00b18\u00b0",
+      "shift_frac": "\u00b16%",
+      "zoom_frac": "\u00b18%",
+      "brightness_jitter": "\u00b18%",
+      "horizontal_flip": false,
+      "horizontal_flip_rationale": "Disabled to preserve thoracic cardiac/liver anatomical laterality in AP radiographs."
+    }
+  }
+}

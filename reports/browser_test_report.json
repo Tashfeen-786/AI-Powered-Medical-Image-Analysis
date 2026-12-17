@@ -1,0 +1,32 @@
+{
+  "base_url": "http://127.0.0.1:5000",
+  "screenshots_captured": 24,
+  "files": [
+    "01_Homepage.png",
+    "01b_Homepage_Full.png",
+    "02_Login.png",
+    "03_Signup.png",
+    "04_Guest_Access.png",
+    "05_Dashboard.png",
+    "06_Dataset_Overview.png",
+    "07_Image_Upload.png",
+    "08_Image_Preview.png",
+    "15_Prediction_Result.png",
+    "09_Preprocessing.png",
+    "13_Model_Comparison.png",
+    "16_Confusion_Matrix.png",
+    "18_Grad_CAM.png",
+    "19_Reports.png",
+    "20_Profile.png",
+    "21_Settings.png",
+    "22_Prediction_History.png",
+    "05b_Dashboard_With_Activity.png",
+    "23_Mobile_Homepage.png",
+    "11_Training_Accuracy.png",
+    "12_Training_Loss.png",
+    "17_ROC_Curve.png",
+    "17b_PR_Curve.png"
+  ],
+  "console_errors": [],
+  "failed_requests": []
+}

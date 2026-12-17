@@ -1,0 +1,315 @@
+{
+  "selected_model_key": "mobilenetv2_224",
+  "selected_model_name": "MobileNetV2 (Transfer Learning)",
+  "selection_rationale": "Model selection prioritized validation performance (ROC-AUC 0.9961 vs 0.9941 on patient-grouped val_sub, n=713) alongside sensitivity, specificity, model footprint, and CPU latency. On the strictly held-out official test set (n=624), MobileNetV2 outperformed the custom CNN across ROC-AUC (0.9599 vs 0.9458), PR-AUC (0.9728 vs 0.9506), F1-score (0.8811 vs 0.8380), and specificity (0.5556 vs 0.3675). Both models exhibit substantial false positives under the known Kermany-2018 train-to-test distribution shift, reinforcing why outputs are educational only.",
+  "models": [
+    {
+      "model_key": "mobilenetv2_224",
+      "display_name": "MobileNetV2 (Transfer Learning)",
+      "approach": "Option B/C \u2014 Transfer Learning",
+      "status": "Trained, Evaluated & Selected",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "total_params": 2422081,
+      "trainable_params": 164097,
+      "model_size_mb": 9.81,
+      "epochs_run": 19,
+      "total_training_time_s": 143.3,
+      "avg_inference_ms_cpu": 90.0,
+      "selected_threshold": 0.555,
+      "validation_metrics": {
+        "threshold": 0.555,
+        "sample_count": 713,
+        "accuracy": 0.979,
+        "precision": 0.9901,
+        "recall_sensitivity": 0.9805,
+        "specificity": 0.9751,
+        "npv": 0.9515,
+        "f1_score": 0.9853,
+        "roc_auc": 0.9961,
+        "pr_auc": 0.9985,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              196,
+              5
+            ],
+            [
+              10,
+              502
+            ]
+          ],
+          "tn": 196,
+          "fp": 5,
+          "fn": 10,
+          "tp": 502
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.0249,
+          "false_negative_rate": 0.0195,
+          "fp_count": 5,
+          "fn_count": 10,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics": {
+        "threshold": 0.555,
+        "sample_count": 624,
+        "accuracy": 0.8317,
+        "precision": 0.789,
+        "recall_sensitivity": 0.9974,
+        "specificity": 0.5556,
+        "npv": 0.9924,
+        "f1_score": 0.8811,
+        "roc_auc": 0.9599,
+        "pr_auc": 0.9728,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              130,
+              104
+            ],
+            [
+              1,
+              389
+            ]
+          ],
+          "tn": 130,
+          "fp": 104,
+          "fn": 1,
+          "tp": 389
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.4444,
+          "false_negative_rate": 0.0026,
+          "fp_count": 104,
+          "fn_count": 1,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics_threshold_0_5": {
+        "threshold": 0.5,
+        "sample_count": 624,
+        "accuracy": 0.8205,
+        "precision": 0.778,
+        "recall_sensitivity": 0.9974,
+        "specificity": 0.5256,
+        "npv": 0.9919,
+        "f1_score": 0.8742,
+        "roc_auc": 0.9599,
+        "pr_auc": 0.9728,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              123,
+              111
+            ],
+            [
+              1,
+              389
+            ]
+          ],
+          "tn": 123,
+          "fp": 111,
+          "fn": 1,
+          "tp": 389
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.4744,
+          "false_negative_rate": 0.0026,
+          "fp_count": 111,
+          "fn_count": 1,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "gradcam_supported": true
+    },
+    {
+      "model_key": "custom_cnn_256",
+      "display_name": "Custom Grayscale CNN (256\u00d7256)",
+      "approach": "Option A \u2014 Custom CNN Baseline",
+      "status": "Trained & Evaluated",
+      "input_shape": [
+        256,
+        256,
+        1
+      ],
+      "total_params": 106433,
+      "trainable_params": 105953,
+      "model_size_mb": 1.29,
+      "epochs_run": 9,
+      "total_training_time_s": 420.55,
+      "avg_inference_ms_cpu": 53.8,
+      "selected_threshold": 0.26,
+      "validation_metrics": {
+        "threshold": 0.26,
+        "sample_count": 713,
+        "accuracy": 0.9663,
+        "precision": 0.9656,
+        "recall_sensitivity": 0.9883,
+        "specificity": 0.9104,
+        "npv": 0.9683,
+        "f1_score": 0.9768,
+        "roc_auc": 0.9941,
+        "pr_auc": 0.9977,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              183,
+              18
+            ],
+            [
+              6,
+              506
+            ]
+          ],
+          "tn": 183,
+          "fp": 18,
+          "fn": 6,
+          "tp": 506
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.0896,
+          "false_negative_rate": 0.0117,
+          "fp_count": 18,
+          "fn_count": 6,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics": {
+        "threshold": 0.26,
+        "sample_count": 624,
+        "accuracy": 0.7596,
+        "precision": 0.7239,
+        "recall_sensitivity": 0.9949,
+        "specificity": 0.3675,
+        "npv": 0.9773,
+        "f1_score": 0.838,
+        "roc_auc": 0.9458,
+        "pr_auc": 0.9506,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              86,
+              148
+            ],
+            [
+              2,
+              388
+            ]
+          ],
+          "tn": 86,
+          "fp": 148,
+          "fn": 2,
+          "tp": 388
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.6325,
+          "false_negative_rate": 0.0051,
+          "fp_count": 148,
+          "fn_count": 2,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "test_metrics_threshold_0_5": {
+        "threshold": 0.5,
+        "sample_count": 624,
+        "accuracy": 0.8189,
+        "precision": 0.7798,
+        "recall_sensitivity": 0.9897,
+        "specificity": 0.5342,
+        "npv": 0.969,
+        "f1_score": 0.8723,
+        "roc_auc": 0.9458,
+        "pr_auc": 0.9506,
+        "confusion_matrix": {
+          "labels": [
+            "NORMAL",
+            "PNEUMONIA"
+          ],
+          "matrix": [
+            [
+              125,
+              109
+            ],
+            [
+              4,
+              386
+            ]
+          ],
+          "tn": 125,
+          "fp": 109,
+          "fn": 4,
+          "tp": 386
+        },
+        "error_analysis": {
+          "false_positive_rate": 0.4658,
+          "false_negative_rate": 0.0103,
+          "fp_count": 109,
+          "fn_count": 4,
+          "fp_note": "False Positive (NORMAL predicted as PNEUMONIA): May prompt unnecessary follow-up imaging, clinical review, or antibiotic exposure if misused without physician oversight.",
+          "fn_note": "False Negative (PNEUMONIA predicted as NORMAL): Potentially more serious in screening contexts because it could delay timely physician evaluation of a true infection."
+        }
+      },
+      "gradcam_supported": true
+    }
+  ],
+  "models_considered": [
+    {
+      "name": "Custom Grayscale CNN (256\u00d7256\u00d71)",
+      "option": "Option A",
+      "implemented": true,
+      "trained": true,
+      "evaluated": true,
+      "selected": false,
+      "reason": "Strong baseline (0.9458 test ROC-AUC, 1.29 MB, 53.8 ms inference), but lower specificity and higher false positives than MobileNetV2."
+    },
+    {
+      "name": "MobileNetV2 Transfer Learning (224\u00d7224\u00d73)",
+      "option": "Option B/C",
+      "implemented": true,
+      "trained": true,
+      "evaluated": true,
+      "selected": true,
+      "reason": "Selected as final production model: highest validation ROC-AUC (0.9961), highest held-out test ROC-AUC (0.9599), PR-AUC (0.9728), F1-score (0.8811), sensitivity (0.9974, 1 FN out of 390), and specificity (0.5556), while staying lightweight (9.81 MB, ~90 ms CPU inference)."
+    },
+    {
+      "name": "ResNet50 Transfer Learning (224\u00d7224\u00d73)",
+      "option": "Option B",
+      "implemented": false,
+      "trained": false,
+      "evaluated": false,
+      "selected": false,
+      "reason": "Assessed for compatibility only (~23.6M backbone parameters, ~98 MB weights). Deferred in favor of MobileNetV2 (~2.26M backbone params, ~9.8 MB saved model) to maintain safe memory headroom and responsive CPU inference on 2-vCPU / 1.9 GiB RAM hardware."
+    }
+  ],
+  "threshold_shift_note": "Custom CNN's validation-optimal F1 threshold (0.260) over-predicted PNEUMONIA on the shifted official test set (75.96% accuracy, 36.75% specificity), whereas the default 0.50 cutoff achieved 81.89% accuracy and 53.42% specificity. Thresholds are reported honestly at both validation-tuned and default 0.50 cutoffs without using test data to retune."
+}

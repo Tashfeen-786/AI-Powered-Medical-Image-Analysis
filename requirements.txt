@@ -1,0 +1,17 @@
+# AI-Powered Medical Image Analysis — Python Dependencies
+# Tested on Python 3.13 (CPU Linux) and compatible with Python 3.12 (Windows recommended).
+tensorflow-cpu>=2.20.0
+keras>=3.12.0
+numpy>=1.26.0
+opencv-python>=4.10.0
+Pillow>=10.4.0
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+pyarrow>=17.0.0
+imagehash>=4.3.1
+Flask>=3.0.0
+flask-cors>=5.0.0
+python-pptx>=1.0.0
+requests>=2.31.0
+pytest>=8.0.0
+playwright>=1.48.0

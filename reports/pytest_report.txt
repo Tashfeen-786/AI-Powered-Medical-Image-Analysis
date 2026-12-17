@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 18 items
+
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_dataset_report_and_leakage_integrity PASSED [  5%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_sample_library_exists_and_valid PASSED [ 11%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_accepts_valid_chest_xray PASSED [ 16%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_empty_file PASSED [ 22%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_disguised_text_as_jpg PASSED [ 27%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_corrupted_jpeg PASSED [ 33%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_unsupported_extension PASSED [ 38%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_too_small_image PASSED [ 44%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_blank_image PASSED [ 50%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_validator_rejects_oversized_payload PASSED [ 55%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_preprocessing_shapes_and_ranges PASSED [ 61%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_augmentation_preserves_shape_and_dtype PASSED [ 66%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_evaluation_metrics_match_saved_results PASSED [ 72%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_both_models_predict_and_gradcam PASSED [ 77%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_api_health_model_info_metrics PASSED [ 83%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_api_predict_error_cases PASSED [ 88%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_api_model_unavailable_handled_gracefully PASSED [ 94%]
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_auth_guest_signup_verify_profile_reports_history PASSED [100%]
+
+=============================== warnings summary ===============================
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_both_models_predict_and_gradcam
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_both_models_predict_and_gradcam
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_both_models_predict_and_gradcam
+AI-Powered-Medical-Image-Analysis/tests/test_suite.py::test_auth_guest_signup_verify_profile_reports_history
+  /home/user/.local/lib/python3.13/site-packages/keras/src/utils/python_utils.py:173: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    value = float(value)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 18 passed, 4 warnings in 14.39s ========================
