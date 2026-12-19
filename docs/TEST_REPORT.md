@@ -7,6 +7,19 @@
 - **Automated Backend / ML / API Suite (`tests/test_suite.py`):** **18 passed, 0 failed** (executed 2026-12-17, `reports/pytest_report.txt`)
 - **Live Browser Verification (`scripts/capture_screenshots.py`):** **24 genuine assets captured**, **0 console errors**, **0 failed HTTP requests** (`reports/browser_test_report.json`)
 
+## Release-package and hosted-service audit (2026-12-19)
+
+- Original uploaded archive: ZIP CRC valid; 121 files; no duplicate or unsafe archive paths; no `.env` secrets, SQLite database, Python cache, or virtual-environment content.
+- Included assets: 20 sample JPEGs, 41 PNG assets (including 24 application screenshots), two valid Keras ZIP model containers, and a valid 15-slide PowerPoint deck. All 61 image files decoded successfully.
+- Repository comparison: the uploaded ZIP was missing the repository's custom `LICENSE` file. A regenerated release package is required to include it.
+- Render configuration: Free plan, Singapore, one instance, branch `main`, auto-deploy enabled. Logs reviewed for the initial deployment showed successful HTTP 200 requests and no recorded 5xx responses or error/warning-level entries.
+- Memory observation: the 512 MiB Free instance used approximately 490–503 MB in the latest available samples. TensorFlow CPU thread defaults have therefore been constrained to 1; this does not make the service suitable for production or remove its low-memory limitation.
+- Live browser retrieval from this audit session was unavailable. Render configuration and request logs were available, but the public URL could not be independently opened through the audit browser.
+
+## Continuous integration
+
+The repository now includes a GitHub Actions workflow that runs Python compilation, the complete `tests/test_suite.py` suite, and the verified ZIP packager on pull requests and pushes to `main`. The workflow result should be checked for the current release commit; the historical 18-test report above is not a substitute for that fresh CI run.
+
 ## Detailed Verification Matrix
 
 | Test Category | Test Name | Status | Evidence |
