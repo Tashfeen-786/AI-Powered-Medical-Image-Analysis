@@ -4,6 +4,8 @@
 
 An end-to-end computer vision, deep-learning, and full-stack web application demonstrating **Chest X-Ray Classification (`NORMAL` vs `PNEUMONIA`)** using public, de-identified research data (Kermany et al., 2018, **CC BY 4.0**), strict patient-level leakage auditing, genuine **TensorFlow/Keras** models (**Custom Grayscale CNN** and **MobileNetV2 Transfer Learning**), **Grad-CAM** visual explainability, a validated **Flask REST API**, and a responsive PACS-inspired web application with **Guest Access**.
 
+**Hosted demonstration:** [Open the live Project 4 application](https://ai-powered-medical-image-analysis-vt5n.onrender.com). The current deployment uses a single Render Free instance; it can spin down after inactivity and may take about a minute to wake. The hosted demo uses a local SQLite database on an ephemeral filesystem, so guest sessions, user accounts, and prediction history are demonstration data and may be cleared on a restart, spin-down, or redeploy. See [deployment and operating limits](docs/DEPLOYMENT_GUIDE.md).
+
 > **Medical Safety Disclaimer:** Educational AI demonstration only. This model is not a medical diagnostic tool and must not be used to make medical decisions. Results are generated from a public research dataset and require independent clinical evaluation. Consult a qualified healthcare professional for medical concerns.
 
 ---
