@@ -765,9 +765,10 @@ footer{{margin-top:32px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:
     return app
 
 
-app = create_app()
-
 if __name__ == "__main__":
+    # Build the development app only for direct execution. Importing this module
+    # as a Gunicorn application factory must not preload a second TensorFlow model.
+    app = create_app()
     port = int(os.environ.get("PORT", "5000"))
     host = os.environ.get("HOST", "0.0.0.0")
     print(f"Starting AI-Powered Medical Image Analysis server at http://{host}:{port}", flush=True)
