@@ -223,7 +223,7 @@ def create_app(test_config: Optional[dict] = None) -> Flask:
         if not item:
             return jsonify({"status": "error", "message": "Sample not found."}), 404
         full_path = (PROJECT_ROOT / item["relative_path"]).resolve()
-        if not str(full_path).startswith(str(SAMPLE_DATA_DIR.resolve())) or not full_path.exists():
+        if not full_path.is_relative_to(SAMPLE_DATA_DIR.resolve()) or not full_path.exists():
             return jsonify({"status": "error", "message": "Sample file missing."}), 404
         return send_from_directory(str(full_path.parent), full_path.name)
 
@@ -241,7 +241,7 @@ def create_app(test_config: Optional[dict] = None) -> Flask:
         if safe_name != filename or not safe_name.lower().endswith((".png", ".jpg", ".jpeg")):
             return jsonify({"status": "error", "message": "Invalid artifact filename."}), 400
         target = (base / safe_name).resolve()
-        if not str(target).startswith(str(base.resolve())) or not target.exists():
+        if not target.is_relative_to(base.resolve()) or not target.exists():
             return jsonify({"status": "error", "message": "Artifact not found."}), 404
         return send_from_directory(str(base), safe_name)
 
@@ -751,9 +751,14 @@ footer{{margin-top:32px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:
     @app.route("/", defaults={"path": ""})
     @app.route("/<path:path>")
     def serve_spa(path: str):
+        # Unknown API paths must stay API 404s rather than falling through to
+        # the SPA's HTML shell (which can mask malformed or traversal-like URLs).
+        if path == "api" or path.startswith("api/"):
+            return jsonify({"status": "error", "message": "API endpoint not found."}), 404
         if path:
-            candidate = (frontend_dir / path).resolve()
-            if str(candidate).startswith(str(frontend_dir.resolve())) and candidate.is_file():
+            frontend_root = frontend_dir.resolve()
+            candidate = (frontend_root / path).resolve()
+            if candidate.is_relative_to(frontend_root) and candidate.is_file():
                 return send_from_directory(str(frontend_dir), path)
         return send_from_directory(str(frontend_dir), "index.html")
 
