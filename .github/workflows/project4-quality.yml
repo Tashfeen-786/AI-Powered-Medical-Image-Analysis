@@ -1,0 +1,56 @@
+name: Project 4 quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project4-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TF_ENABLE_ONEDNN_OPTS: "0"
+      TF_CPP_MIN_LOG_LEVEL: "2"
+      OMP_NUM_THREADS: "1"
+      TF_NUM_INTRAOP_THREADS: "1"
+      TF_NUM_INTEROP_THREADS: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compile Python source
+        run: python -m compileall -q backend src tests main.py scripts
+
+      - name: Run backend, ML, and API tests
+        run: python -m pytest -q tests/test_suite.py
+
+      - name: Build and verify release ZIP
+        run: python scripts/package_release.py --output dist/Mohammad_Tashfeen_AI_Medical_Image_Analysis_VERIFIED.zip
+
+      - name: Upload verified release ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: project4-verified-release
+          path: dist/Mohammad_Tashfeen_AI_Medical_Image_Analysis_VERIFIED.zip
+          if-no-files-found: error
+          retention-days: 14
