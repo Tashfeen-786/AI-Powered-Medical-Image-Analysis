@@ -32,6 +32,9 @@ class MedicalPredictionEngine:
     def __init__(self, metadata_path: Path | None = None):
         self.metadata_path = metadata_path or (MODELS_DIR / "active_model_metadata.json")
         self._lock = threading.Lock()
+        # TensorFlow inference and Grad-CAM allocate temporary working tensors.
+        # Serialize these compute-heavy sections on small-memory single-worker hosts.
+        self._inference_lock = threading.Lock()
         self._models: dict[str, tf.keras.Model] = {}
         self.metadata: dict[str, Any] = {}
         self.load_metadata()
@@ -144,7 +147,8 @@ class MedicalPredictionEngine:
                 target_size=(target_h, target_w),
                 add_batch_dim=True,
             )
-            raw_pred = model.predict(tensor, verbose=0)
+            with self._inference_lock:
+                raw_pred = model.predict(tensor, verbose=0)
             p_pneumonia = float(np.clip(raw_pred[0][0], 0.0, 1.0))
         except Exception as exc:
             return {
@@ -189,14 +193,15 @@ class MedicalPredictionEngine:
 
         if include_gradcam and meta.get("gradcam_supported", False):
             try:
-                result["gradcam"] = generate_gradcam_artifacts(
-                    model=model,
-                    gray_display_256=gray_256,
-                    input_tensor=tensor,
-                    model_key=key,
-                    target_class=pred_idx,
-                    alpha=0.42,
-                )
+                with self._inference_lock:
+                    result["gradcam"] = generate_gradcam_artifacts(
+                        model=model,
+                        gray_display_256=gray_256,
+                        input_tensor=tensor,
+                        model_key=key,
+                        target_class=pred_idx,
+                        alpha=0.42,
+                    )
             except Exception as exc:
                 result["gradcam"] = {"error": f"Grad-CAM unavailable: {exc}"}
 
