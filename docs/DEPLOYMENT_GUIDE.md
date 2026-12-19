@@ -26,14 +26,14 @@ The current Render service is already connected to the repository. Merging a com
 This deployment is a portfolio/demo environment, **not a production medical service**.
 
 - The Free instance has a 512 MiB memory limit. Render telemetry on 2026-12-19 showed approximately 490–503 MB used at the latest observed samples (roughly 91–94% of the limit). This leaves limited headroom for bursts, concurrent predictions, or additional model loading.
-- Keep a single Gunicorn worker. The application loads TensorFlow and a model into memory during startup. TensorFlow/OpenMP thread defaults are set to 1 in `backend/app.py` to reduce CPU-thread contention; explicit Render environment values can override these defaults.
+- Keep a single Gunicorn worker. The WSGI factory now initializes only the requested Flask app (rather than also constructing an unused module-level app), avoiding a duplicate TensorFlow model load. TensorFlow inference and Grad-CAM compute sections are serialized, and TensorFlow/OpenMP thread defaults are set to 1 to reduce CPU-thread contention.
 - Free web services spin down after 15 minutes without inbound traffic and typically take about a minute to start again.
 - There is no persistent disk attached. Render Free services use an ephemeral filesystem. The SQLite database at `backend/db/app.db` can be lost on a restart, redeploy, or idle spin-down. Do not use the hosted application to store important accounts, records, or uploaded patient data.
 - Render Free is designed for demos and testing, not production workloads. A production deployment would need suitable compute, persistent managed storage, backups, monitoring, and clinical/security governance.
 
 ## 3. Environment variables
 
-The Render service currently has these variable names configured: `FLASK_SECRET_KEY`, `COOKIE_SECURE`, `TF_ENABLE_ONEDNN_OPTS`, and `TF_CPP_MIN_LOG_LEVEL`. Secret values are deliberately not stored in this document.
+The Render service currently has these variable names configured: `FLASK_SECRET_KEY`, `COOKIE_SECURE`, `TF_ENABLE_ONEDNN_OPTS`, `TF_CPP_MIN_LOG_LEVEL`, `OMP_NUM_THREADS`, `TF_NUM_INTRAOP_THREADS`, and `TF_NUM_INTEROP_THREADS`. Secret values are deliberately not stored in this document.
 
 For local development, copy `.env.example` to `.env` and set a long random `FLASK_SECRET_KEY`. Set `COOKIE_SECURE=true` behind HTTPS. CPU-only environments should keep:
 
